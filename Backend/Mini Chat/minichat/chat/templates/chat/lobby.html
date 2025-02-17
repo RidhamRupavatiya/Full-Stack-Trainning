@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #chat {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+        }
+        #input-message {
+            width: 80%;
+            padding: 10px;
+        }
+        #send-btn {
+            padding: 10px;
+        }
+
+        /* Styling for messages */
+        .sender {
+            text-align: right;
+            background-color: #d1f7c4;
+            padding: 5px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        .receiver {
+            text-align: left;
+            background-color: #f1f1f1;
+            padding: 5px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Chat</h1>
+    <div id="chat"></div>
+    <input id="input-message" type="text" placeholder="Type a message" />
+    <button id="send-btn">Send</button>
+
+    <script>
+        const socket = new WebSocket('ws://' + window.location.host + '/ws/chat/');
+
+        // Get the username (or any identifier for the user)
+        const username = prompt("Enter your username:");
+
+        // Handle incoming messages from the WebSocket
+        socket.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            console.log("Message received: ", data.message);
+
+            // Append the received message to the chat box with 'receiver' class
+            const chatBox = document.getElementById('chat');
+            const messageElement = document.createElement('p');
+            messageElement.classList.add('receiver');
+            messageElement.textContent = `${data.username}: ${data.message}`;
+            chatBox.appendChild(messageElement);
+
+            // Scroll to the bottom of the chat box
+            chatBox.scrollTop = chatBox.scrollHeight;
+        };
+
+        // Handle WebSocket closure
+        socket.onclose = function(e) {
+            console.error('Chat socket closed unexpectedly');
+        };
+
+        // Handle the "Send" button click
+        document.getElementById('send-btn').onclick = function() {
+            const inputMessage = document.getElementById('input-message').value;
+            if (inputMessage.trim() !== '') {
+                sendMessage(inputMessage);
+                document.getElementById('input-message').value = ''; // Clear the input field
+            }
+        };
+
+        // Handle pressing "Enter" to send a message
+        document.getElementById('input-message').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('send-btn').click();
+            }
+        });
+
+        // Function to send a message to the WebSocket server
+        function sendMessage(message) {
+            socket.send(JSON.stringify({
+                'message': message,
+                'username': username  // Send the username along with the message
+            }));
+
+            // Append the sent message to the chat box with 'sender' class
+            const chatBox = document.getElementById('chat');
+            const messageElement = document.createElement('p');
+            messageElement.classList.add('sender');
+            messageElement.textContent = `You: ${message}`;
+            chatBox.appendChild(messageElement);
+
+            // Scroll to the bottom of the chat box
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>

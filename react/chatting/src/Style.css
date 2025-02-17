@@ -1,0 +1,549 @@
+/* General Styles */
+/* General Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure the content is centered vertically */
+}
+
+/* Product List Container */
+.product-list {
+    text-align: center;
+    padding: 30px;
+}
+
+.product-list h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Horizontal Scroll View */
+.product-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+}
+
+/* Hide Scrollbar */
+.product-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Product Card */
+.product-card {
+    min-width: 250px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: white;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Product Image */
+.product-image img {
+    width: 100%;
+    max-width: 180px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.no-image {
+    font-size: 14px;
+    color: gray;
+}
+
+/* Product Details */
+.product-details h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+/* Input Field */
+.product-details input {
+    width: 60px;
+    padding: 5px;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* Button */
+.product-details button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.product-details button:hover {
+    background-color: #218838;
+}
+
+
+/* Product Name */
+h3 {
+    font-size: 1.5rem;
+    margin: 15px 0 10px;
+    color: #333;
+}
+
+/* Product Price */
+p {
+    font-size: 1.3rem;
+    color: #ff6f61; /* Soft Coral */
+    font-weight: bold;
+}
+
+/* Add to Cart Button */
+button {
+    background: #ff6f61;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #e65c50;
+    transform: scale(1.07);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    .product img {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Quantity Input Container */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Quantity Input Field */
+.quantity-selector input {
+    width: 50px;
+    height: 35px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: 2px solid #ff6f61;
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.7);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quantity-selector input:focus {
+    border-color: #e65c50;
+    box-shadow: 0px 0px 8px rgba(230, 92, 80, 0.5);
+}
+
+/* Quantity Buttons */
+.quantity-selector button {
+    background: #ff6f61;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.quantity-selector button:hover {
+    background: #e65c50;
+    transform: scale(1.1);
+}
+/*=============================================================================================*/
+
+nav {
+    margin-bottom: 20px;
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #333;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    width: 100%;
+    max-width: 300px;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 10px 0;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cart-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-controls button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin: 0 5px;
+}
+
+.quantity-controls button:hover {
+    background-color: #45a049; 
+    transform: scale(1.1);
+}
+
+.quantity-controls p {
+    margin: 0 10px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    display: flex;
+    align-items: center;
+}
+
+.price {
+    font-size: 16px;
+    color: #555;
+    margin-left: 10px;
+}
+
+.remove-button {
+    background-color: #f44336; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.remove-button:hover {
+    background-color: #d32f2f;
+}
+
+
+.button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button:hover {
+    background-color: #0056b3; 
+    transform: scale(1.05);
+}
+
+.quantity-controls button {
+    background-color: #28a745;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+}
+
+.quantity-controls button:hover {
+    background-color: #218838; 
+}
+
+.remove-button {
+    background-color: #dc3545;
+}
+
+.remove-button:hover {
+    background-color: #c82333; 
+}
+
+.quantity-controls p {
+    margin: 0 10px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+} */
+
+/* General button styles */
+.button {
+    background-color: #007bff; /* Primary blue color */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover effect for all buttons */
+.button:hover {
+    background-color: #0056b3; /* Darker blue */
+    transform: scale(1.05);
+}
+
+/* Specific styles for quantity buttons */
+.quantity-controls button {
+    background-color: #28a745; /* Green for increase/decrease */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Circular buttons */
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin: 0 5px;
+}
+
+/* Hover effect for quantity buttons */
+.quantity-controls button:hover {
+    background-color: #218838; /* Darker green */
+}
+
+/* Remove button specific styles */
+.remove-button {
+    background-color: #dc3545; /* Red for remove */
+    padding: 8px 12px; /* Adjust padding for consistency */
+    border-radius: 5px; /* Rounded corners */
+}
+
+/* Hover effect for remove button */
+.remove-button:hover {
+    background-color: #c82333; /* Darker red */
+}
+
+/* Quantity display */
+.quantity-controls span {
+    margin: 0 10px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+}
+/* General Cart Container */
+.cart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+/* Empty Cart Message */
+.cart-container p {
+    text-align: center;
+    font-size: 16px;
+    color: #777;
+}
+
+/* Cart Item Styling */
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cart-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Name */
+.cart-item p {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    flex: 1;
+}
+
+/* Quantity Controls */
+.cart-item button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cart-item button:hover {
+    background: #0056b3;
+}
+
+/* Remove Button */
+.cart-item button:last-child {
+    background: red;
+}
+
+.cart-item button:last-child:hover {
+    background: darkred;
+}
+
+
+/* pop up box css */
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.popup input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.popup button {
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.popup button:first-child {
+    background: green;
+    color: white;
+}
+
+.popup button:last-child {
+    background: red;
+    color: white;
+}
